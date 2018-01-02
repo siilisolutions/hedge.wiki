@@ -7,7 +7,13 @@ Serverless function handlers are written with clojurescript except examples whic
 
 Original Hedge wrapped user supplied handlers with service specific code and deployed code to Azure. To re-use existing code/frameworks current Hedge uses Serverless Framework to construct build instructions from serverless.yml and for deployment.
 
-In future when Hedge supports other input/output/trigger types than HTTP this decision ...
+In future when Hedge supports other input/output/trigger types than HTTP this decision should decrease amount of work when cloud platforms are updated.
+
+## Requirements for the demo
+
+ * Linux or OS X. Windows subsystem for Linux might work. Not tested
+ * [Boot](http://boot-clj.com/). Link to guide is given in this article
+ * AWS credentials. Non-root user token and access key recommended
 
 # Installation steps
 ## Install boot
@@ -16,9 +22,13 @@ Boot it required to build Clojurescript project. Serverless-hedge-plugin will in
 
 1. See https://github.com/boot-clj/boot#install for installation details.
 
-## Setup credential
+## Setup Hedge (temporary step. Not needed when new Hedge release is in Clojars)
 
-Credential are required for deployment. This demo uses AWS as backend. 
+TODO: fill me
+
+## Setup credentials
+
+AWS credentials are required for deployment.
 
 1. See https://serverless.com/framework/docs/providers/aws/guide/credentials/ for details
 
@@ -28,6 +38,18 @@ Credential are required for deployment. This demo uses AWS as backend.
 2. Change working directory with `cd hedge-example-aws`
 3. Install javascript dependencies with `npm install` command
 4. (optional) Change service name in `serverless.yml` file.
+
+## Local invocation
+
+It is possible to test serveless functions locally before deployment.
+
+* Run `serverless invoke local -f hello -p scripts/local-invoke-plain.json` to invoke serverless function `hello` locally.
+* Run `serverless invoke local -f calc -p $(scripts/changeQS.js 'op=-&value1=11&value2=2')` to invoke `calc` locally
+
+Note: Serverless framework (and AWS) requires sane payload to test functions.
+
+Note 2: You should write own scripts or input data to generate local payloads. `scripts/changeQS.js` works but
+is not perfect solution.
 
 ## Deployment
 
