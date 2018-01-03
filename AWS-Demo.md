@@ -22,9 +22,17 @@ Boot it required to build Clojurescript project. Serverless-hedge-plugin will in
 
 1. See https://github.com/boot-clj/boot#install for installation details.
 
-## Setup Hedge (temporary step. Not needed when new Hedge release is in Clojars)
+## Install Hedge
 
-TODO: fill me
+```bash
+git clone https://github.com/siilisolutions/hedge.git
+cd hedge
+git checkout aws
+cd boot && boot build-jar && cd ..
+cd library && boot build-jar && cd ..
+```
+
+Temporary step. Not needed when new Hedge release is in Clojars.
 
 ## Setup credentials
 
