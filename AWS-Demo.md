@@ -32,7 +32,7 @@ cd boot && boot build-jar && cd ..
 cd library && boot build-jar && cd ..
 ```
 
-Temporary step. Not needed when new Hedge release is in Clojars.
+Note: Temporary step. Not needed when new Hedge release is in Clojars.
 
 ## Setup credentials
 
@@ -47,6 +47,8 @@ AWS credentials are required for deployment.
 3. Install javascript dependencies with `npm install` command
 4. (optional) Change service name in `serverless.yml` file.
 
+WIP Note: serverless plugin and Hedge are currently under heavy development and it might be safer to use serverless branch of this repository and link serverless-hegde-plugin to node_modules directory
+
 ## Local invocation
 
 It is possible to test serveless functions locally before deployment.
@@ -54,27 +56,61 @@ It is possible to test serveless functions locally before deployment.
 * Run `serverless invoke local -f hello -p scripts/local-invoke-plain.json` to invoke serverless function `hello` locally.
 * Run `serverless invoke local -f calc -p $(scripts/changeQS.js 'op=-&value1=11&value2=2')` to invoke `calc` locally
 
-Note: Serverless framework (and AWS) requires sane payload to test functions.
+Note: Serverless framework (and AWS) requires sane payload to test functions. That is the reason why input json is required for inputless HTTP requests.
 
 Note 2: You should write own scripts or input data to generate local payloads. `scripts/changeQS.js` works but
 is not perfect solution.
 
+## Local offline testing
+
+This plugin supports (serverless-plugin)[https://github.com/dherault/serverless-offline]. You can start local server with command `serverless offline` and then endpoints are available in http://localhost:3000
+
+```bash
+curl http://localhost:3000/hello
+hello!
+
+curl http://localhost:3000/hello-json
+{"key1":"value1","key2":"00042"}
+
+curl "http://localhost:3000/calc?op=*&value1=11&value2=2"
+22
+
+curl "http://localhost:3000/calc?op=-&value1=11&value2=2"
+9
+```
+
 ## Deployment
 
-1. Execute command `serverless deploy` to deploy project. Serverless will output API endpoint URLs and other information as a result
+1. Execute command `serverless deploy` to deploy project into AWS. Serverless will output API endpoint URLs and other information as a result. Save API endpoint address for next step.
+
+Note: If you saved your credentials into `~/.aws/credentials` and used other profile name than `default` change profile name in `serverless.yml` or use command line argument `--aws-profile` to change profile.
 
 ## API endpoint testing
 
-TODO: write or just use the script
+```bash
+curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello
+hello!
+
+curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello-json
+{"key1":"value1","key2":"00042"}
+
+curl "https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/calc?op=*&value1=11&value2=2"
+22
+
+curl "https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/?op=-&value1=11&value2=2"
+9
+```
 
 ## Deployment part 2
 
-1. Change e.g. src/hander/core.cljs line 40
+1. Change e.g. src/hander/core.cljs line 40 to return something else than "hello!"
 2. Redeploy single function with command `serverless deploy -f hello`
 3. Recheck API endpoint result
 
-## Profit?
-
+```bash
+curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello
+Hello from Clojurescript!
+```
 
 # Future plans
 
