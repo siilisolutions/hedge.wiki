@@ -25,9 +25,12 @@ To increase development speed we have written Serverless plugin which can be use
 # Installation steps
 ## Install boot
 
-Boot iS required to build ClojureScript project(s). Serverless-hedge-plugin will invoke boot when compilation is needed for package/deployment.
+Boot is required to build ClojureScript project(s). Serverless-hedge-plugin will invoke boot when compilation is needed for package/deployment.
 
 1. See https://github.com/boot-clj/boot#install for installation details.
+2. Run `boot -v` to make sure that boot was installed properly
+
+<!-- TODO: move repo clone and initial boot command here -->
 
 ## Install node
 
@@ -58,6 +61,7 @@ AWS credentials are required for deployment.
 2. Change working directory with `cd hedge-example-aws`
 3. Install javascript dependencies with `npm install` command
 4. (optional) Change service name in `serverless.yml` file.
+<!-- 5. invoke `boot` once to download dependencies --> <!-- saves time later -->
 
 ## Local invocation
 
