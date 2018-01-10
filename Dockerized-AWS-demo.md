@@ -7,7 +7,7 @@ Serverless function handlers are written with ClojureScript except example(s) wi
 
 > Hedge is a platform agnostic ClojureScript framework for deploying ring compatible handlers to various environments with focus on serverless deployments.
 
-Hedge is still WIP: only basic deployment to Azure is supported by Hedge.
+Hedge is still under heavy development: only basic deployment to Azure is supported by Hedge.
 
 To increase development speed we have written Serverless plugin which can be used with Hedge. Plugin creates build instructions for Hedge, invokes `boot` to build artefacts and deploys artefacts to cloud.
 
@@ -34,7 +34,9 @@ AWS credentials are required for deployment.
 
 1. See https://serverless.com/framework/docs/providers/aws/guide/credentials#setup-with-the-aws-cli for details
 
-Only using `~/.aws/credentials` have been tested. Using `serverless config credentials` should work but is untested.
+Only usage of `~/.aws/credentials` have been tested. Using `serverless config credentials` should work but is untested.
+
+:warning: If possible save credentials with profile name "default" :warning:
 
 # Installation
 
@@ -46,15 +48,28 @@ Only using `~/.aws/credentials` have been tested. Using `serverless config crede
 
 # Demo
 
-If installation steps were successful you should now have bash process inside docker. Commands in demo are meant to be run inside that dockerized bash process.
+If installation steps were successful you should now have bash process inside docker. Commands in demo are meant to be run inside dockerized bash process.
 
 First move into hedge-example-aws folder with `cd hedge-example-aws` command.
 
-Attention: If your credential profile is not named as "default" edit `serverless.yml` and change line 23.
+:warning: If your credential profile is not named as "default" edit `serverless.yml` and change line 23. Docker image has nano for text editor needs :warning:
 
-Note: We are aware of --aws-profile argument and AWS_PROFILE environment variables. They just do not always work.
+If you accidentally close shell you can: 
 
-Note 2: If you accidentally close shell you can reopen it with `docker start -i hedge-demo` command. If you want to open multiple shells run `docker exec -it hedge-demo bash`
+<!-- not perfect layout here but meh -->
+<details><summary>click to reveal</summary><p>
+
+* :bangbang: reopen it with `docker start -i hedge-demo` command. 
+* :interrobang: If you want to open multiple shells run `docker exec -it hedge-demo bash`
+
+</p>
+</details>
+
+<details><summary>Hidden extra details here</summary><p>
+
+We are aware of --aws-profile argument and AWS_PROFILE environment variables. They just do not always work. Reproduciable bug? Not yet reported to Serverless AWS plugin authors.
+
+</p></details>
 
 ## Local lambda function testing
 
@@ -93,8 +108,6 @@ To close process started by `serverless offline` press <kbd>CTRL</kbd>+<kbd>C</k
 
 1. Execute command `serverless deploy` to deploy project into AWS. Serverless will output API endpoint URLs and other information as a result. Save API endpoint address for next step.
 
-Note: If you saved your credentials into `~/.aws/credentials` and used other profile name than `default` change profile name in `serverless.yml` or use command line argument `--aws-profile` to change profile.
-
 ## manual API endpoint testing
 
 ```bash
@@ -115,14 +128,14 @@ curl "https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/?op=-&value
 
 1. Execute `scripts/test-endpoints.sh`
 
-## Deployment part 2
+## Deploy single function
 
 1. Change e.g. src/hander/core.cljs line 40 to return something else than "hello!"
 2. Redeploy single function with command `serverless deploy -f hello`
 3. Recheck API endpoint result
 
 ```bash
-curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello
+curl https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/hello
 Hello from Clojurescript!
 ```
 
@@ -130,14 +143,4 @@ Hello from Clojurescript!
 1. Run `serverless remove` to remove deployment from AWS.
 2. `docker rm hedge-demo`
 3. `docker rmi jikuja/hedge-serverless-demo` 
-
-# Future plans
-
-* AWS deployment
-  * Cloudformation
-  * Single function update
-* timers and queues
-* HTTP routing with bidi
-* Persistent atoms
-* Frontend deployment
 
