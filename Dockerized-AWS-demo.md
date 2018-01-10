@@ -108,6 +108,8 @@ To close process started by `serverless offline` press <kbd>CTRL</kbd>+<kbd>C</k
 
 1. Execute command `serverless deploy` to deploy project into AWS. Serverless will output API endpoint URLs and other information as a result. Save API endpoint address for next step.
 
+☠️ :zap: :mask: Links after this point are examples. Real endpoint links are in output of `serverless deploy` command. :mask: :zap: ☠️
+
 ## manual API endpoint testing
 
 ```bash
