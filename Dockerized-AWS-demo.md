@@ -33,16 +33,20 @@ Only using `~/.aws/credentials` have been tested. Using `serverless config crede
 # Installation
 
 1. Download image with `docker pull jikuja/hedge-serverless-demo`
-2. Start container with `docker run -p 3000:3000 -v ~/.aws:/root/.aws:ro --name hedge-demo jikuja/hedge-serverless-demo bash`
+2. Start container with `docker run -it -p 3000:3000 -v ~/.aws:/root/.aws:ro --name hedge-demo jikuja/hedge-serverless-demo bash`
    * `-p 3000:3000` setup port forward. Optional.
    * `-v ~/.aws:/root/.aws:ro` share aws credentials with container with read-only mount.
    * `--name hedge-demo` gives nice name to instance
 
 # Demo
 
-If installation steps were successful you should now have bash process inside docker. Commands in demo are meant to be run inside that dockerized bash process. If you accidentally close shell you can reopen it with `docker start hedge-demo` command. If you want to open multiple shells run `docker start -i hedge-demo`
+If installation steps were successful you should now have bash process inside docker. Commands in demo are meant to be run inside that dockerized bash process.
 
-## Local invocation
+First move into hedge-example-aws folder with `cd hedge-example-aws` command
+
+Note: If you accidentally close shell you can reopen it with `docker start hedge-demo` command. If you want to open multiple shells run `docker start -i hedge-demo`
+
+## Local lambda function testing
 
 It is possible to test serveless functions locally without deployment
 
@@ -53,7 +57,7 @@ Note: Serverless framework, maybe AWS and Hedge internals requires sane payload 
 
 Note 2: `local-invoke-plain.json` and `changeQS.js` are just demonstration. You should write better payload(s) and payload modification scripts if `serverless invoke local` is part of your testing.
 
-## Local offline testing
+## Local lambda function testing with offline plugin
 
 This plugin supports (serverless-plugin)[https://github.com/dherault/serverless-offline]. You can start local server with command `serverless offline` and then endpoints are available in http://localhost:3000
 
@@ -71,6 +75,9 @@ curl "http://localhost:3000/calc?op=*&value1=11&value2=2"
 curl "http://localhost:3000/calc?op=-&value1=11&value2=2"
 9
 ```
+To close process started by `serverless offline` press <kbd>CTRL</kbd>+<kbd>C</kbd>
+
+Press If you accidentally close shell you can reopen it with `docker start hedge-demo` command. If you want to open multiple shells run `docker start -i hedge-demo`
 
 ## Deployment
 
