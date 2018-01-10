@@ -42,7 +42,9 @@ Only using `~/.aws/credentials` have been tested. Using `serverless config crede
 
 If installation steps were successful you should now have bash process inside docker. Commands in demo are meant to be run inside that dockerized bash process.
 
-First move into hedge-example-aws folder with `cd hedge-example-aws` command
+First move into hedge-example-aws folder with `cd hedge-example-aws` command.
+
+Attention: If your credentials are named not named as "default" edit `serverless.yml` and change line 23.
 
 Note: If you accidentally close shell you can reopen it with `docker start hedge-demo` command. If you want to open multiple shells run `docker start -i hedge-demo`
 
@@ -75,9 +77,8 @@ curl "http://localhost:3000/calc?op=*&value1=11&value2=2"
 curl "http://localhost:3000/calc?op=-&value1=11&value2=2"
 9
 ```
-To close process started by `serverless offline` press <kbd>CTRL</kbd>+<kbd>C</kbd>
 
-Press If you accidentally close shell you can reopen it with `docker start hedge-demo` command. If you want to open multiple shells run `docker start -i hedge-demo`
+To close process started by `serverless offline` press <kbd>CTRL</kbd>+<kbd>C</kbd>
 
 ## Deployment
 
@@ -88,16 +89,16 @@ Note: If you saved your credentials into `~/.aws/credentials` and used other pro
 ## manual API endpoint testing
 
 ```bash
-curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello
+curl https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/hello
 hello!
 
-curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello-json
+curl https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/hello-json
 {"key1":"value1","key2":"00042"}
 
-curl "https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/calc?op=*&value1=11&value2=2"
+curl "https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/calc?op=*&value1=11&value2=2"
 22
 
-curl "https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/?op=-&value1=11&value2=2"
+curl "https://jkedjdejsdksd.execute-api.eu-west-2.amazonaws.com/prod/?op=-&value1=11&value2=2"
 9
 ```
 
@@ -115,6 +116,9 @@ curl "https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/?op=-&valu
 curl https://<random_value>.execute-api.eu-west-2.amazonaws.com/prod/hello
 Hello from Clojurescript!
 ```
+
+# cleanup
+Run `serverless remove` to remove deployment from AWS.
 
 # Future plans
 
